@@ -1,0 +1,115 @@
+<ion-content class="container">
+  <!-- INÍCIO -->
+  <div *ngIf="abaAtual === 'inicio'" class="pagina">
+    <ion-img
+      class="logo"
+      src="assets/icon/as.png">
+    </ion-img>
+    <div class="titulo">
+      <h1>AUTISMO</h1>
+      <h2>SENSORIAL</h2>
+      <p>
+        <strong>"Nosso projeto não acende apenas uma lâmpada, ele ilumina a inclusão dentro da sala de aula"</strong>
+      </p>
+    </div>
+    <ion-button
+      class="botao-silencio"
+      (click)="acionarBotao()">
+      <div>
+        <ion-icon name="volume-high-outline"></ion-icon>
+        <h2>
+          SILÊNCIO,<br>
+          POR FAVOR!
+        </h2>
+      </div>
+    </ion-button>
+  </div>
+
+  <!-- INFORMAÇÕES -->
+  <div *ngIf="abaAtual === 'informacoes'" class="pagina texto">
+    <h1>Informações</h1>
+    <p>
+      O aplicativo Autismo Sensorial foi desenvolvido por alunos da escola E.E.E.M. José da Silva Paes do Curso Técnico de Informática Integrado ao Ensino Médio com o objetivo de promover inclusão e acessibilidade no ambiente escolar, especialmente para estudantes com Transtorno do Espectro Autista (TEA) e sensibilidade sensorial.
+    </p>
+    <p>
+      Sabemos que fatores como ruídos elevados, estímulos excessivos e desconfortos sensoriais podem impactar diretamente a concentração, o bem-estar e o processo de aprendizagem desses alunos.
+    </p>
+    <p>
+      A Lei nº 12.764/2012, conhecida como Lei Berenice Piana, institui a Política Nacional de Proteção dos Direitos da Pessoa com Transtorno do Espectro Autista.
+    </p>
+  </div>
+
+  <!-- HISTÓRICO -->
+  <div *ngIf="abaAtual === 'historico'" class="pagina texto">
+    <h1>Histórico</h1>
+    <h2>Total de acionamentos: {{ historico.length }}</h2>
+    <div
+      class="historico-card"
+      *ngFor="let item of historico">
+      <strong>Botão acionado</strong>
+      <p>Data: {{ item.data }}</p>
+      <p>Hora: {{ item.hora }}</p>
+    </div>
+  </div>
+
+  <!-- SOBRE -->
+  <div *ngIf="abaAtual === 'sobre'" class="pagina texto">
+    <h1>Nossa Equipe</h1>
+    <div class="sobre-card">
+      <h2>Desenvolvedores</h2>
+      <p>
+        <strong>Fernanda da Silva Garcia - T3B</strong><br>
+        Front-end e interface do aplicativo.
+      </p>
+      <p>
+        <strong>Kevin Manoylovic Peres - T3B</strong><br>
+        Back-end e integração do sistema.
+      </p>
+      <p>
+        <strong>Vinícius Silveira Belasques - T3B</strong><br>
+        Hardware, sensores e protótipo físico.
+      </p>
+    </div>
+    <div class="sobre-card">
+      <h2>Orientador</h2>
+      <p>
+        <strong>Prof. José Henrique Lopes da Silva</strong><br>
+      </p>
+    </div>
+    <div class="sobre-card">
+      <h2>Coorientadores</h2>
+      <p><strong>Profa. Cíntia Osório Lemos</strong></p>
+      <p><strong>Prof. Leandro Dutra Junior</strong></p>
+      <p><strong>Prof. Leonardo Santana Benevides</strong></p>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-tab-bar>
+    <ion-tab-button
+      (click)="mudarAba('inicio')"
+      [class.ativo]="abaAtual === 'inicio'">
+      <ion-icon name="home-outline"></ion-icon>
+      <ion-label>Início</ion-label>
+    </ion-tab-button>
+    <ion-tab-button
+      (click)="mudarAba('informacoes')"
+      [class.ativo]="abaAtual === 'informacoes'">
+      <ion-icon name="information-circle-outline"></ion-icon>
+      <ion-label>Informações</ion-label>
+    </ion-tab-button>
+    <ion-tab-button
+      (click)="mudarAba('historico')"
+      [class.ativo]="abaAtual === 'historico'">
+      <ion-icon name="time-outline"></ion-icon>
+      <ion-label>Histórico</ion-label>
+    </ion-tab-button>
+    <ion-tab-button
+      (click)="mudarAba('sobre')"
+      [class.ativo]="abaAtual === 'sobre'">
+      <ion-icon name="person-outline"></ion-icon>
+      <ion-label>Sobre</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-footer>

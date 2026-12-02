@@ -1,0 +1,126 @@
+ion-content {
+  --background: #ffffff;
+}
+
+.container {
+  text-align: center;
+}
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 5% 4%;
+  box-sizing: border-box;
+}
+
+.logo {
+  width: 30%;
+  max-width: 190px;
+  margin: 0 auto 4%;
+}
+
+.titulo h1 {
+  color: #082f6b;
+  font-size: 3rem;
+  font-weight: 900;
+  margin: 2% 0 0;
+}
+
+.titulo h2 {
+  color: #d71920;
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin: -1% 0 0;
+}
+
+.titulo p {
+  color: #082f6b;
+  margin-bottom: 0;
+}
+
+.azul {
+  background: #003b83;
+  color: white;
+}
+
+.branco {
+  background: white;
+  color: #082f6b;
+}
+
+.botao-silencio {
+  width: 45%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  --border-radius: 50%;
+  --background: #d71920;
+  --color: white;
+  --box-shadow: 0 0 0 4% #dceeff, 0 0 0 8% #eef7ff;
+  margin: 8% auto 0;
+  display: block;
+}
+
+.botao-silencio ion-icon {
+  font-size: 3.4rem;
+}
+
+.botao-silencio h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.texto {
+  text-align: left;
+}
+
+.texto h1 {
+  text-align: center;
+  color: #082f6b;
+  font-weight: 900;
+}
+
+.texto h2 {
+  color: #d71920;
+}
+
+.texto p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #222;
+}
+
+.historico-card,
+.sobre-card {
+  background: #f4f8ff;
+  border-radius: 15px;
+  padding: 4%;
+  margin: 4% 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.sobre-card h2 {
+  color: #082f6b;
+  border-bottom: 2px solid #082f6b;
+  padding-bottom: 5px;
+}
+
+.escola {
+  background: #dceeff;
+}
+
+ion-footer {
+  background: #003b83;
+}
+
+ion-tab-bar {
+  --background: #003b83;
+  --color: white;
+  --color-selected: #ffd200;
+}
+
+ion-tab-button.ativo {
+  color: #ffd200;
+}

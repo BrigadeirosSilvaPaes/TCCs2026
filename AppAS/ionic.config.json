@@ -1,0 +1,8 @@
+{
+  "name": "AppAS",
+  "integrations": {
+    "capacitor": {},
+    "cordova": {}
+  },
+  "type": "angular-standalone"
+}
