@@ -1,0 +1,38 @@
+PROJETO POR AGUA ABAIXO — RECONSTRUCAO DO MODULO DE RELATOS
+
+O QUE FOI ADICIONADO
+- Token magico de 32 bytes (64 caracteres hexadecimais) por relato.
+- Somente o SHA-256 do token e armazenado em relatos.codigo_edicao_hash.
+- Token original armazenado no localStorage do navegador, por relato_id.
+- Listagem via POST JSON, retornando sou_dono sem expor token ou hash.
+- Edicao e exclusao com validacao no servidor e hash_equals().
+- Rate limit de 10 tentativas por minuto por IP para editar/excluir.
+- Remocao segura de fotos consultadas no banco e caminhos absolutos sob uploads/relatos.
+- Camera com alternancia entre environment (traseira) e user (frontal).
+- O modulo relatos.js e independente do mapa e da atualizacao meteorologica.
+
+CONFIGURACAO OBRIGATORIA ANTES DE PUBLICAR
+1. Abra conexao.php.
+2. Substitua SEU_USUARIO_MYSQL, SUA_NOVA_SENHA_MYSQL e SEU_BANCO_MYSQL pelos valores reais do banco da hospedagem; ou configure DB_HOST, DB_USER, DB_PASS, DB_NAME e DB_PORT no ambiente.
+3. Confirme que a extensao PHP mysqli esta habilitada.
+4. Confirme que a pasta uploads/relatos pode ser criada/escrita pelo PHP.
+5. Publique todos os arquivos na mesma raiz, mantendo os nomes e caminhos.
+
+BANCO DE DADOS
+O banco existente informado pelo usuario ja possui codigo_edicao_hash e editado_em. Portanto, nao ha nova migracao para executar. O arquivo banco.sql foi atualizado para que instalacoes novas criem essas duas colunas.
+
+OBSERVACOES SOBRE OS RELATOS ANTIGOS
+Relatos criados antes do token magico nao possuem uma chave de propriedade. Por seguranca, eles nao exibem botoes de editar/excluir. Relatos novos passam a ter propriedade vinculada ao token.
+
+RECUPERACAO DA PROPRIEDADE
+O token e guardado no localStorage do navegador e exibido uma unica vez na criacao. Se o usuario limpar os dados do navegador ou trocar de dispositivo, perde a chave. O codigo curto de recuperacao nao foi implementado nesta entrega.
+
+TESTES REALIZADOS NESTE AMBIENTE
+- php -l em todos os arquivos PHP: aprovado.
+- node --check em script.js e relatos.js: aprovado.
+- GET listar_relatos.php: 405 esperado (endpoint exige POST).
+- POST local: a conexao nao pode ser testada porque este ambiente de execucao nao possui a extensao mysqli e o ZIP original contem credenciais de exemplo. O erro real foi registrado no log; com display_errors=1 a resposta tambem exibe erro_debug.
+- Nao foi possivel abrir navegador grafico para verificar visualmente mapa, console, camera Android ou Safari/iOS.
+
+IMPORTANTE
+Nao habilite display_errors em producao. A configuracao de credenciais deve ser feita antes de publicar.

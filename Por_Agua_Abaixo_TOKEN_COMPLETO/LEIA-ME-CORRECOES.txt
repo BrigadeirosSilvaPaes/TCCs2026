@@ -1,0 +1,133 @@
+HISTÓRICO CONSOLIDADO — POR ÁGUA ABAIXO
+
+ETAPA 1 — DOCUMENTAÇÃO DA VERSÃO ANTIGA
+POR ÁGUA ABAIXO — ATUALIZAÇÃO DO MONITORAMENTO DE CALOR
+======================================================
+
+O projeto mantém sua função principal de monitoramento meteorológico
+relacionado à chuva e às condições associadas a alagamentos em
+Rio Grande - RS. O painel original de risco de chuva/alagamento continua
+separado e não é alterado pelo novo indicador de calor.
+
+NOVA FUNCIONALIDADE: MONITORAMENTO DE CALOR
+-------------------------------------------
+Foi adicionada uma seção complementar na área de condições meteorológicas.
+Ela apresenta:
+- temperatura máxima prevista para hoje;
+- temperatura mínima prevista para hoje;
+- sensação térmica atual (quando fornecida pela API);
+- umidade relativa atual;
+- quantidade de dias consecutivos previstos com máxima de 35 °C ou mais;
+- nível informativo de calor, com cores próprias.
+
+CRITÉRIOS DO PROJETO
+--------------------
+Os níveis são uma triagem informativa definida para este projeto:
+- Atenção: máxima prevista a partir de 32 °C;
+- Calor intenso: máxima prevista a partir de 35 °C;
+- Calor muito intenso: máxima prevista a partir de 38 °C;
+- Persistência: exibe aviso complementar quando há cinco ou mais dias
+  consecutivos previstos com máxima de 35 °C ou mais.
+
+IMPORTANTE: esses limites absolutos são critérios próprios de triagem,
+não são níveis oficiais do INMET, não constituem avaliação médica e
+não confirmam oficialmente uma onda de calor.
+
+Para caracterizar oficialmente uma onda de calor pelo critério divulgado
+pelo INMET, é necessário verificar pelo menos cinco dias consecutivos
+com temperaturas máximas diárias 5 °C ou mais acima da média climatológica
+mensal local. A versão atual não calcula essa anomalia local porque ainda
+não possui uma série climatológica de referência validada para Rio Grande.
+Por isso, o site informa persistência de calor previsto, sem declarar
+que uma onda de calor oficial foi confirmada.
+
+Fontes para consulta:
+- INMET: https://portal.inmet.gov.br/glossario/tempo
+- Alertas do INMET: https://alertas2.inmet.gov.br/
+- Defesa Civil RS: https://www.defesacivil.rs.gov.br/
+
+ALTERAÇÕES TÉCNICAS
+-------------------
+- index.php: seção de monitoramento de calor e correção de identificadores
+  HTML que não correspondiam ao JavaScript/CSS.
+- script.js: leitura da sensação térmica atual e cálculo do indicador
+  complementar de calor a partir dos dados da previsão Open-Meteo.
+- style.css: cartões, níveis e responsividade do novo painel.
+- banco.sql e endpoints PHP: não precisam de alterações para o painel de
+  calor, pois os indicadores são calculados no navegador e não são gravados
+  no banco.
+
+RELATOS DA POPULAÇÃO
+--------------------
+A funcionalidade de relatos permanece no projeto:
+- publicação de texto e até cinco fotos;
+- carregamento dos relatos salvos;
+- menu de três pontinhos;
+- edição e exclusão com código secreto;
+- exclusão das fotos vinculadas ao relato.
+
+O arquivo script.js utiliza o endpoint salvar_relatos.php, que corresponde
+ao nome do arquivo PHP incluído neste pacote.
+
+INSTALAÇÃO E ATUALIZAÇÃO
+------------------------
+1. Faça uma cópia de segurança da pasta atual e do banco de dados.
+2. Extraia os arquivos deste ZIP.
+3. Atualize index.php, script.js e style.css no servidor.
+4. Preserve seu conexao.php atual caso ele já contenha as credenciais
+   corretas do seu banco. Não publique credenciais em repositórios.
+5. Não é necessário alterar o banco de dados para a função de calor.
+6. Para relatos, confirme que a tabela relatos possui a coluna
+   codigo_edicao_hash e que a pasta uploads/relatos/ permite gravação.
+
+TESTES RECOMENDADOS
+-------------------
+1. Abra o site e confirme que os dados meteorológicos continuam carregando.
+2. Confira se o painel de chuva/alagamento continua separado do painel de calor.
+3. Confira se o painel de calor mostra máxima, mínima, sensação térmica
+   e umidade.
+4. Teste os relatos: publicar, atualizar a página, editar e excluir.
+5. Teste o envio de fotos e confirme que elas continuam aparecendo após
+   atualizar a página.
+
+A atualização foi verificada quanto à sintaxe de JavaScript e PHP.
+O funcionamento real depende da conexão com a API, do servidor PHP,
+do banco MySQL e das permissões da pasta de uploads.
+
+
+ETAPA 2 — DOCUMENTAÇÃO DA VERSÃO NOVA
+CORREÇÕES APLICADAS
+
+1. script.js agora chama salvar.relatos.php, que é o nome do arquivo PHP de envio presente neste projeto. Antes, procurava salvar_relatos.php (underscore), causando provável 404 e resposta HTML em vez de JSON.
+2. As respostas dos endpoints de relatos são lidas com diagnóstico quando não são JSON válido, evitando a mensagem críptica do JSON.parse.
+3. Falhas ao listar relatos mostram uma mensagem amigável na página; detalhes continuam no console do navegador. Uma lista vazia com resposta de sucesso continua mostrando a mensagem de lista vazia existente.
+
+IMPORTANTE SOBRE A HOSPEDAGEM
+O conexao.php incluído no ZIP original contém valores de exemplo (sqlXXX.infinityfree.com e credenciais fictícias). Como você informou que já atualizou a conexão na hospedagem, NÃO substitua o conexao.php que está funcionando no servidor por este arquivo do ZIP. Publique o script.js corrigido e preserve o conexao.php atual da hospedagem.
+
+O erro HTTP 500 de listar_relatos.php é separado do erro de nome do endpoint de envio. Se continuar após publicar, abra Network > listar_relatos.php > Response e consulte o error log do PHP na hospedagem. A resposta 500 precisa ser corrigida na causa (conexão, nome de tabela/coluna ou permissões), não transformada em uma lista vazia.
+
+
+ETAPA 3 — UNIFICAÇÃO APROVADA (2026-11-13)
+===========================================
+BASE: agua baixo 2.0.zip. A versão com painel de calor foi usada somente como fonte de recursos ausentes.
+- Restaurada a seção monitoramentoCalor, sua lógica de atualização e CSS isolado.
+- Adicionada ao pedido Open-Meteo a variável current.apparent_temperature.
+- Padronizados seletores meteorológicos para chuva, vento e chuvaNext.
+- Preservados chuvaNextVolume e chuvaNextProbability da interface nova.
+- Removido o grande bloco if(false) de relatos legados de script.js; relatos.js permanece o único controlador ativo.
+- Removida referência órfã a login.html. TODO: se login for implementado futuramente, criar fluxo de autenticação real e rota correspondente.
+- Importado uploads/relatos/.htaccess da versão antiga. Verificar compatibilidade com o servidor Apache de produção.
+- Removida a pasta aninhada agua baixo 2.0/agua baixo 2.0/ com duplicatas de conexão e esquema.
+- MIGRACAO_TOKEN_MAGICO.sql agora consulta information_schema antes de adicionar cada coluna.
+- conexao.php e banco.sql da raiz foram preservados byte a byte, inclusive credenciais (não publicá-las em repositórios).
+
+COMPATIBILIDADE DE RELATOS ANTIGOS
+Relatos legados criados com códigos secretos anteriores podem não ser editados/excluídos pelo sistema de token mágico atual. Não há fallback nem migração automática; manter backup antes de alterações.
+
+CONFLITOS / REVISÕES PENDENTES
+- TODO: revisar se seguranca_relatos.php e api_relatos_comum.php possuem helpers sobrepostos. Nenhum foi removido.
+- TODO: validar permissões e sintaxe do .htaccess no ambiente de hospedagem.
+- TODO: realizar testes de API externa, banco, mobile, fotografia, criação, edição e exclusão com dados reais.
+- O documento histórico da versão nova menciona salvar.relatos.php, mas os endpoints efetivos do pacote usam salvar_relatos.php. Usar o código efetivo, não a instrução histórica.
+- DO NOT UPLOAD FILES HERE é artefato auxiliar: excluir do envio ao servidor. backup_original/ e documentação também são opcionais no deploy.

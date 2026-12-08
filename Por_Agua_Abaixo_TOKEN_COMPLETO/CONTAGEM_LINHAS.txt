@@ -1,0 +1,26 @@
+CONTAGEM DE LINHAS — PROJETO UNIFICADO (13/11/2026)
+
+DO NOT UPLOAD FILES HERE: 0 linhas
+INSTRUCOES_TOKEN_MAGICO.txt: 38 linhas
+LEIA-ME-CORRECOES.txt: 133 linhas
+MIGRACAO_TOKEN_MAGICO.sql: 32 linhas
+api_editar_relato.php: 133 linhas
+api_excluir_relato.php: 74 linhas
+api_listar_relatos.php: 64 linhas
+api_relatos_comum.php: 150 linhas
+api_salvar_relatos.php: 81 linhas
+backup_original/editar_relato.php.original.txt: 104 linhas
+backup_original/excluir_relato.php.original.txt: 164 linhas
+backup_original/listar_relatos.php.original.txt: 62 linhas
+banco.sql: 32 linhas
+conexao.php: 32 linhas
+editar_relato.php: 113 linhas
+excluir_relato.php: 173 linhas
+index.php: 272 linhas
+listar_relatos.php: 71 linhas
+relatos.js: 424 linhas
+salvar_relatos.php: 357 linhas
+script.js: 511 linhas
+seguranca_relatos.php: 65 linhas
+style.css: 1543 linhas
+CONTAGEM_LINHAS.txt: gerado automaticamente; conteudo contabilizado ao final.
