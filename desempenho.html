@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard Sidebar</title>
+ <script src="https://cloudflare.com"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 20px; }
+        .dashboard { display: flex; gap: 20px; max-width: 1200px; margin: auto; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); flex: 1; }
+        .chart-container { max-width: 450px; margin: auto; }
+        .loader { text-align: center; font-size: 1.2rem; color: #555; margin-top: 50px; }
+
+    </style>
+    
+    <style>
+        body.tema-bento {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #e3e9f7;
+            padding: 0;
+        }
+
+        body.tema-bento .wrapper {
+            padding: 32px 40px;
+            gap: 24px;
+            min-height: 100vh;
+        }
+ 
+        .top-banner {
+            background: linear-gradient(135deg, #619bff 0%, #4a7bd1 100%);
+            padding: 28px 36px;
+            border-radius: 28px;
+            color: #ffffff;
+            box-shadow: 0 10px 25px rgba(97, 115, 255, 0.25);
+        }
+
+        .top-banner span {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.9;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .top-banner h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        body.tema-bento .card {
+            background: #f9f9f9;
+            padding: 32px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            background-color: #e3e9f7;
+            color: #619bff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        body.tema-bento .card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2b2626;
+            margin: 0;
+        }
+
+        .text-block {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 18px;
+            border-left: 4px solid #619bff;
+            line-height: 1.75;
+            font-size: 14.5px;
+            color: #4a4a4a;
+        }
+
+        .text-block.tri-block {
+            background-color: #eef3fc;
+            border-left-color: #4a7bd1;
+        }
+
+        body.tema-bento .chart-container {
+            margin: 0 auto;
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+    </style>
+        <link href="http://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body class="tema-bento">
+        <nav>
+            <ul>
+                <li class="logo"><img src="fotos/ExataMente.png" alt="Logo"></li>
+                <li>
+                    <a href="sobre.html"><i class="fa fa-home"></i> Sobre o ExataMente</a>
+                </li>
+                <li>
+                    <a href="simulado.html"><i class="fa fa-book"></i> Simulado</a>
+                </li>
+                <li>
+                    <a href="desempenho.html"><i class="fa fa-users"></i> Desempenho</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="wrapper">
+
+        <main class="dashboard">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa fa-file-text-o"></i></div>
+                <h2>Diagnóstico Pedagógico</h2>
+                </div>
+                <div class="text-block">
+                <p id="txt-diagnostico">Carregando diagnóstico...</p>
+                </div>
+
+                <hr class="divider">
+
+            <div class="card-header">
+                <div class="card-icon"><i class="fa fa-exclamation-circle"></i></div>
+                <h2>Alerta TRI</h2>
+            </div>
+                <div class="text-block tri-block">
+                <p id="txt-tri">Carregando alertas de TRI...</p>
+            </div>
+        </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa fa-pie-chart"></i></div>
+                <h2>Desempenho por Tema</h2>
+            </div>
+                <div class="chart-container">
+                    <div style="position: relative; height: 320px; width: 100%;">
+                    <canvas id="meuGrafico"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+    </script>
+
+    <script>
+    async function carregarGraficoETexto() {
+    try {
+        const response = await fetch('correcao.php');
+        const textData = await response.text();
+        console.log('Resposta bruta do servidor PHP:', textData);
+
+        if (!textData.trim()) {
+            alert("O servidor retornou uma resposta totalmente vazia.");
+            return;
+        }
+
+        let data;
+        try {
+            data = JSON.parse(textData);
+        } catch (jsonError) {
+            console.error("Erro ao converter texto em JSON:", jsonError);
+            return;
+        }
+
+        if (data.status === 'error' || data.erro || data.error) {
+            const mensagemErro = data.message || data.erro || data.error;
+            alert("Aviso do Servidor: " + mensagemErro);
+            
+            const diagnosticoEl = document.getElementById('txt-diagnostico');
+            if (diagnosticoEl) diagnosticoEl.innerText = mensagemErro;
+            return;
+        }
+
+        const diagnosticoEl = document.getElementById('txt-diagnostico');
+        const triEl = document.getElementById('txt-tri');
+
+        if (diagnosticoEl) {
+            diagnosticoEl.innerText = data.analise_pedagogica?.diagnostico || "Sem diagnóstico disponível.";
+        } else {
+            console.error("ERRO: A tag <p id='txt-diagnostico'> não foi encontrada no seu HTML!");
+        }
+
+        if (triEl) {
+            triEl.innerText = data.analise_pedagogica?.alerta_tri || "Sem alertas de TRI disponíveis.";
+        } else {
+            console.error("ERRO: A tag <p id='txt-tri'> não foi encontrada no seu HTML!");
+        }
+
+        const canvasEl = document.getElementById('meuGrafico');
+        if (canvasEl && data.dados_grafico?.temas) {
+            const ctx = canvasEl.getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: data.dados_grafico.temas,
+                    datasets: [{
+                        label: 'Seu Desempenho (%)',
+                        data: data.dados_grafico.porcentagens,
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: { 
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { r: { suggestedMin: 0, suggestedMax: 100 } } }
+            });
+        } else {
+            console.error("Falha ao montar gráfico:", {
+                canvasEncontrado: ! !canvasEl ,
+                dadosGrafico: data.dados_grafico
+            });
+        }
+
+    } catch (error) {
+        console.error('Erro ao buscar dados do servidor:', error);
+    }
+}
+
+carregarGraficoETexto();
+</script>
