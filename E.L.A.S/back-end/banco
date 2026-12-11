@@ -1,0 +1,207 @@
+CREATE DATABASE IF NOT EXISTS elas
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE elas;
+
+
+-- =====================================================
+-- TABELA DE USUÁRIOS
+-- =====================================================
+
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    nome_social VARCHAR(255),
+    cpf CHAR(11) NOT NULL UNIQUE,
+    telefone VARCHAR(20) NOT NULL UNIQUE,
+    email VARCHAR(255) UNIQUE,
+    cuidador VARCHAR(255),
+    numero_medida VARCHAR(50) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL,
+    ativo BOOLEAN DEFAULT TRUE,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    atualizado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+
+-- =====================================================
+-- TABELA DE CONFIGURAÇÕES
+-- =====================================================
+
+CREATE TABLE configuracoes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL UNIQUE,
+    notificacoes BOOLEAN DEFAULT TRUE,
+    modo_escuro BOOLEAN DEFAULT FALSE,
+    idioma VARCHAR(10) DEFAULT 'pt-BR',
+    compartilhar_localizacao BOOLEAN DEFAULT TRUE,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    atualizado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_configuracoes_usuario
+        FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+
+-- =====================================================
+-- TABELA DE ALERTAS
+-- =====================================================
+
+CREATE TABLE alertas (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    tipo_alerta ENUM('emergencia', 'sos', 'perigo') DEFAULT 'sos',
+    numero_medida VARCHAR(50) NOT NULL,
+    latitude DECIMAL(10, 8) NOT NULL,
+    longitude DECIMAL(11, 8) NOT NULL,
+    mensagem TEXT,
+    status ENUM('ativo', 'cancelado', 'resolvido') DEFAULT 'ativo',
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    resolvido_em TIMESTAMP NULL,
+
+    CONSTRAINT fk_alertas_usuario
+        FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+
+-- =====================================================
+-- TABELA DE LOCAIS SEGUROS
+-- =====================================================
+
+CREATE TABLE locais_seguros (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(200) NOT NULL,
+    descricao TEXT,
+    endereco VARCHAR(255) NOT NULL,
+    categoria ENUM(
+        'delegacia',
+        'hospital',
+        'upa',
+        'farmacia',
+        'centro_apoio',
+        'comercio_seguro',
+        'outros'
+    ) DEFAULT 'outros',
+    telefone VARCHAR(25),
+    horario_funcionamento VARCHAR(200),
+    latitude DECIMAL(10, 8) NOT NULL,
+    longitude DECIMAL(11, 8) NOT NULL,
+    ativo BOOLEAN DEFAULT TRUE,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+
+-- =====================================================
+-- TABELA DE LOCALIZAÇÕES DO USUÁRIO
+-- =====================================================
+
+CREATE TABLE localizacoes_usuario (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    latitude DECIMAL(10, 8) NOT NULL,
+    longitude DECIMAL(11, 8) NOT NULL,
+    data_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_localizacoes_usuario
+        FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+
+-- =====================================================
+-- TABELA DE ACESSOS
+-- =====================================================
+
+CREATE TABLE acessos (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    data_login TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    ip VARCHAR(45),
+    user_agent TEXT,
+
+    CONSTRAINT fk_acessos_usuario
+        FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+
+-- =====================================================
+-- TABELA DE TERMOS ACEITOS
+-- =====================================================
+
+CREATE TABLE termos_aceitos (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    versao_termo VARCHAR(20) NOT NULL,
+    data_aceite TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    ip VARCHAR(45),
+
+    CONSTRAINT fk_termos_usuario
+        FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+
+-- =====================================================
+-- ÍNDICES
+-- =====================================================
+
+-- Usuários
+CREATE INDEX idx_usuarios_ativo
+ON usuarios(ativo);
+
+CREATE INDEX idx_usuarios_cpf
+ON usuarios(cpf);
+
+CREATE INDEX idx_usuarios_email
+ON usuarios(email);
+
+
+-- Alertas
+CREATE INDEX idx_alertas_usuario_status
+ON alertas(usuario_id, status);
+
+CREATE INDEX idx_alertas_data
+ON alertas(criado_em);
+
+CREATE INDEX idx_alertas_tipo
+ON alertas(tipo_alerta);
+
+
+-- Locais seguros
+CREATE INDEX idx_locais_seguros_categoria
+ON locais_seguros(categoria, ativo);
+
+CREATE INDEX idx_locais_seguros_localizacao
+ON locais_seguros(latitude, longitude);
+
+CREATE INDEX idx_locais_seguros_nome
+ON locais_seguros(nome);
+
+
+-- Localizações
+CREATE INDEX idx_localizacoes_usuario_data
+ON localizacoes_usuario(usuario_id, data_registro);
+
+CREATE INDEX idx_localizacoes_data
+ON localizacoes_usuario(data_registro);
+
+
+-- Acessos
+CREATE INDEX idx_acessos_usuario_data
+ON acessos(usuario_id, data_login);
+
+
+-- Termos
+CREATE INDEX idx_termos_usuario
+ON termos_aceitos(usuario_id);
