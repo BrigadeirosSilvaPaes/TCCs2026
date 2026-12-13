@@ -290,7 +290,7 @@ $emailUsername =
             (string) (
                 $emailSecrets["username"]
                 ??
-                "javacafeecodigo@gmail.com"
+                ""
             )
         );
 

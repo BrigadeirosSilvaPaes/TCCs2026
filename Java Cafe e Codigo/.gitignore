@@ -37,7 +37,7 @@ backup/
 
 # Dumps SQL
 *.sql
-!/database/banco.sql
+/database/banco.sql
 
 # Uploads dos usuÃ¡rios
 /backend/storage/uploads/*
@@ -56,3 +56,19 @@ backup/
 
 # Arquivos com credenciais e dados sensíveis
 secrets.php
+# Configuracoes privadas
+/backend/config/secrets.php
+
+# Arquivos de autenticacao
+/cookies_login.txt
+
+# Arquivos compactados e backups
+*.zip
+*.tar.gz
+*.bak-*
+
+# Arquivos locais desnecessarios
+/cd
+/composer
+# Estrutura publica do banco de dados
+!/database/banco.sql

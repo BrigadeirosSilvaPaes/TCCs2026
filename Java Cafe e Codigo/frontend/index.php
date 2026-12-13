@@ -62,6 +62,11 @@ garantirSessao();
     >
 
 
+<link
+    rel="stylesheet"
+    href="<?= BASE_URL ?>/frontend/assets/css/qrcode.css?v=<?= filemtime(__DIR__ . '/assets/css/qrcode.css') ?>"
+>
+
     <!-- =====================================================
     MENSAGENS
     ====================================================== -->
@@ -2326,6 +2331,52 @@ PARCEIROS
 
     </div>
 
+</section>
+
+<!-- =====================================================
+QR CODE — ACESSO AO PROJETO
+====================================================== -->
+
+<section class="qrcode-destaque" id="acesso-qrcode">
+    <div class="landing-container qrcode-destaque-layout">
+
+        <div class="qrcode-destaque-conteudo">
+            <span class="secao-etiqueta">
+                CONHEÇA O PROJETO
+            </span>
+
+            <h2>
+                Leve o Java, Café e Código com você.
+            </h2>
+
+            <p>
+                Escaneie o QR Code para acessar a plataforma
+                e conhecer nossa proposta de apoio ao aprendizado
+                de programação em Java.
+            </p>
+
+            <a
+                href="<?= BASE_URL ?>/frontend/pages/qrcode.php"
+                class="qrcode-botao"
+            >
+                Conhecer o projeto
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        <div class="qrcode-destaque-imagem">
+            <img
+                src="<?= BASE_URL ?>/frontend/assets/img/qrcode.png"
+                alt="QR Code para acessar a página inicial do Java, Café e Código"
+                loading="lazy"
+            >
+
+            <span>
+                Aponte a câmera e acesse
+            </span>
+        </div>
+
+    </div>
 </section>
 
 <!-- =====================================================

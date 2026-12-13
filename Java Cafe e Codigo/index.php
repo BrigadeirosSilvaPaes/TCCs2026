@@ -1,7 +1,3 @@
 <?php
 
-header(
-    "Location: /java-cafe-e-codigo/frontend/index.php"
-);
-
-exit();
+require_once __DIR__ . "/backend/config/router.php";

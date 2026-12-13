@@ -170,7 +170,7 @@ if (
 |
 | Produção:
 |
-| mysql:host=sql301.infinityfree.com;port=3306;dbname=...;charset=utf8mb4
+| mysql:host=db.example.com;port=3306;dbname=...;charset=utf8mb4
 |
 |--------------------------------------------------------------------------
 */
